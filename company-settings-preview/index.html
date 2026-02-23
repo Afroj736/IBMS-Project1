@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Settings - Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1d4ed8;
+      --orange: #F97316;
+      --orange-hover: #ea580c;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-hover: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 72px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sidebar-nav-item {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sidebar-nav-item:hover { background: var(--bg); color: var(--text); }
+    .sidebar-nav-item.active { background: rgba(37,99,235,0.1); color: var(--primary); }
+
+    /* Main */
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+    /* Navbar */
+    .navbar {
+      height: 64px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .navbar-search {
+      flex: 1;
+      max-width: 320px;
+      height: 40px;
+      padding: 0 1rem 0 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748B' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") no-repeat 12px center;
+    }
+    .navbar-search::placeholder { color: var(--text-muted); }
+    .navbar-search:focus { outline: none; border-color: var(--primary); }
+    .navbar-actions { display: flex; gap: 0.75rem; margin-left: auto; }
+
+    .btn {
+      padding: 0 1.25rem;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover { background: var(--bg); color: var(--text); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Page content */
+    .page-content {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+    .page-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text); }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 70% 30%;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-2col { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: var(--shadow-hover); }
+    .card:last-child { margin-bottom: 0; }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    /* Form */
+    .form-group { margin-bottom: 16px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .form-hint { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .form-textarea { height: auto; min-height: 88px; padding: 12px 14px; resize: vertical; }
+
+    /* Logo upload */
+    .logo-upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--bg);
+    }
+    .logo-upload-zone:hover { border-color: var(--primary); background: rgba(37,99,235,0.04); }
+    .logo-upload-zone.dragover { border-color: var(--primary); background: rgba(37,99,235,0.08); }
+    .logo-upload-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 0.75rem;
+      color: var(--text-muted);
+    }
+    .logo-upload-text { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+    .logo-upload-formats { font-size: 12px; color: var(--text-muted); }
+    .logo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .logo-preview-box {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .logo-actions { display: flex; gap: 0.5rem; align-items: center; }
+
+    /* Website field + Add */
+    .website-row { display: flex; gap: 0.5rem; align-items: center; }
+    .website-row .form-input { flex: 1; }
+    .btn-add-field {
+      padding: 0 1rem;
+      height: 44px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .btn-add-field:hover { border-color: var(--primary); background: rgba(37,99,235,0.06); }
+
+    /* Crop modal */
+    .crop-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .crop-modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .crop-modal h3 { font-size: 18px; margin-bottom: 0.5rem; }
+    .crop-hint { font-size: 13px; color: var(--text-muted); margin-bottom: 1rem; }
+    .crop-container {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .crop-viewport { position: relative; max-height: 320px; overflow: hidden; background: #f1f5f9; }
+    .crop-viewport canvas { display: block; max-width: 100%; }
+    .crop-box {
+      position: absolute;
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 9999px rgba(0,0,0,0.4);
+      cursor: move;
+    }
+    .crop-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-nav-item" title="Dashboard">📊</div>
+      <div class="sidebar-nav-item" title="Company">🏢</div>
+      <div class="sidebar-nav-item active" title="Settings">⚙️</div>
+      <div class="sidebar-nav-item" title="Billing">🧾</div>
+      <div class="sidebar-nav-item" title="Reports">📈</div>
+    </aside>
+
+    <main class="main">
+      <nav class="navbar">
+        <input type="text" class="navbar-search" placeholder="Search settings...">
+        <div class="navbar-actions">
+          <button type="button" class="btn btn-ghost">Cancel</button>
+          <button type="button" class="btn btn-primary" id="btn-save" disabled>Save Changes</button>
+        </div>
+      </nav>
+
+      <div class="page-content">
+        <h1 class="page-title">Company Settings</h1>
+
+        <div class="grid-2col">
+          <div class="left-col">
+            <!-- Company Branding -->
+            <div class="card">
+              <h2 class="card-title">Company Branding</h2>
+              <div id="logo-upload-zone" class="logo-upload-zone">
+                <svg class="logo-upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <div class="logo-upload-text">Upload Logo</div>
+                <div class="logo-upload-formats">PNG, JPG, SVG up to 2MB</div>
+              </div>
+              <input type="file" id="logo-input" accept="image/*" style="display:none">
+              <div id="logo-preview-area" class="logo-preview-row" style="display:none">
+                <div class="logo-preview-box"><img id="logo-preview-img" src="" alt="Logo"></div>
+                <div class="logo-actions">
+                  <button type="button" class="btn btn-ghost" id="btn-change-logo">Change</button>
+                  <button type="button" class="btn btn-ghost" id="btn-remove-logo">Remove</button>
+                </div>
+              </div>
+              <p class="form-hint" style="margin-top: 1rem;">This logo will appear on invoices and reports.</p>
+            </div>
+
+            <!-- Business Information -->
+            <div class="card">
+              <h2 class="card-title">Business Information</h2>
+              <div class="form-group">
+                <label class="form-label">Company Name</label>
+                <input type="text" class="form-input" id="company-name" placeholder="Enter company name">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Address</label>
+                <textarea class="form-textarea" id="company-address" placeholder="Street address, building, floor"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">City</label>
+                  <select class="form-select" id="company-city">
+                    <option value="">Select city</option>
+                    <option value="mumbai">Mumbai</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="bangalore">Bangalore</option>
+                    <option value="chennai">Chennai</option>
+                    <option value="kolkata">Kolkata</option>
+                    <option value="hyderabad">Hyderabad</option>
+                    <option value="pune">Pune</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pincode</label>
+                  <input type="text" class="form-input" id="company-pincode" placeholder="e.g. 400001">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-input" id="company-phone" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-input" id="company-email" placeholder="contact@company.com">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Website</label>
+                <div id="website-fields">
+                  <div class="website-row">
+                    <input type="url" class="form-input" placeholder="www.example.com">
+                    <button type="button" class="btn-add-field" id="btn-add-website">+ Add Field</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-col">
+            <!-- Tax Information -->
+            <div class="card">
+              <h2 class="card-title">Tax Information</h2>
+              <div class="form-group">
+                <label class="form-label">GSTIN</label>
+                <input type="text" class="form-input" id="company-gstin" placeholder="22AAAAA0000A1Z5">
+                <p class="form-hint">Used for GST invoices</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">PAN Number</label>
+                <input type="text" class="form-input" id="company-pan" placeholder="AAAAA0000A">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Financial Year</label>
+                <select class="form-select" id="company-fy">
+                  <option value="">Select year</option>
+                  <option value="2025-26">2025-26</option>
+                  <option value="2024-25">2024-25</option>
+                  <option value="2023-24">2023-24</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Business Type</label>
+                <select class="form-select" id="company-type">
+                  <option value="">Select type</option>
+                  <option value="proprietorship">Proprietorship</option>
+                  <option value="partnership">Partnership</option>
+                  <option value="pvt-ltd">Private Limited</option>
+                  <option value="llp">LLP</option>
+                  <option value="opc">One Person Company</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Crop Modal (hidden by default) -->
+  <div id="crop-overlay" class="crop-overlay" style="display:none">
+    <div class="crop-modal">
+      <h3>Crop Logo</h3>
+      <p class="crop-hint">Drag the image to position. The square area will be used as your logo.</p>
+      <div class="crop-container">
+        <div class="crop-viewport">
+          <canvas id="crop-canvas"></canvas>
+          <div class="crop-box" id="crop-box"></div>
+        </div>
+      </div>
+      <div class="crop-actions">
+        <button type="button" class="btn btn-ghost" id="crop-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="crop-apply">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Track dirty state for Save button
+    let isDirty = false;
+    const saveBtn = document.getElementById('btn-save');
+    const inputs = document.querySelectorAll('.form-input, .form-select, .form-textarea');
+
+    inputs.forEach(el => {
+      el.addEventListener('input', setDirty);
+      el.addEventListener('change', setDirty);
+    });
+
+    function setDirty() {
+      isDirty = true;
+      saveBtn.disabled = false;
+    }
+
+    // Logo upload
+    const logoZone = document.getElementById('logo-upload-zone');
+    const logoInput = document.getElementById('logo-input');
+    const logoPreviewArea = document.getElementById('logo-preview-area');
+    const logoPreviewImg = document.getElementById('logo-preview-img');
+    const btnChangeLogo = document.getElementById('btn-change-logo');
+    const btnRemoveLogo = document.getElementById('btn-remove-logo');
+
+    logoZone.addEventListener('click', () => logoInput.click());
+    logoZone.addEventListener('dragover', (e) => { e.preventDefault(); logoZone.classList.add('dragover'); });
+    logoZone.addEventListener('dragleave', () => logoZone.classList.remove('dragover'));
+    logoZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      logoZone.classList.remove('dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file?.type.startsWith('image/')) handleLogoFile(file);
+    });
+    logoInput.addEventListener('change', (e) => {
+      const file = e.target?.files?.[0];
+      if (file) handleLogoFile(file);
+      e.target.value = '';
+    });
+
+    function handleLogoFile(file) {
+      const r = new FileReader();
+      r.onload = () => openCropModal(r.result);
+      r.readAsDataURL(file);
+    }
+
+    btnChangeLogo?.addEventListener('click', () => logoInput.click());
+    btnRemoveLogo?.addEventListener('click', () => {
+      logoPreviewArea.style.display = 'none';
+      logoZone.style.display = 'block';
+      setDirty();
+    });
+
+    function openCropModal(srcDataUrl) {
+      const overlay = document.getElementById('crop-overlay');
+      const canvas = document.getElementById('crop-canvas');
+      const box = document.getElementById('crop-box');
+      overlay.style.display = 'flex';
+
+      const img = new Image();
+      img.onload = () => {
+        const size = 200;
+        const maxW = 400, maxH = 320;
+        let scale = Math.min(maxW / img.width, maxH / img.height, 1);
+        let w = img.width * scale, h = img.height * scale;
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let cropX = Math.max(0, (w - size) / 2);
+        let cropY = Math.max(0, (h - size) / 2);
+        cropX = Math.min(cropX, w - size);
+        cropY = Math.min(cropY, h - size);
+
+        box.style.width = size + 'px';
+        box.style.height = size + 'px';
+        box.style.left = cropX + 'px';
+        box.style.top = cropY + 'px';
+
+        let dragging = false, startX, startY, startLeft, startTop;
+        box.onmousedown = (e) => {
+          e.preventDefault();
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startLeft = cropX;
+          startTop = cropY;
+        };
+        overlay.onmousemove = (e) => {
+          if (!dragging) return;
+          cropX = Math.max(0, Math.min(w - size, startLeft + (e.clientX - startX)));
+          cropY = Math.max(0, Math.min(h - size, startTop + (e.clientY - startY)));
+          box.style.left = cropX + 'px';
+          box.style.top = cropY + 'px';
+        };
+        overlay.onmouseup = overlay.onmouseleave = () => { dragging = false; };
+
+        document.getElementById('crop-apply').onclick = () => {
+          const out = document.createElement('canvas');
+          out.width = out.height = size;
+          const octx = out.getContext('2d');
+          const srcScale = img.width / w;
+          octx.drawImage(img, cropX * srcScale, cropY * srcScale, size * srcScale, size * srcScale, 0, 0, size, size);
+          const dataUrl = out.toDataURL('image/png');
+          logoPreviewImg.src = dataUrl;
+          logoPreviewArea.style.display = 'flex';
+          logoZone.style.display = 'none';
+          overlay.style.display = 'none';
+          setDirty();
+        };
+      };
+      img.src = srcDataUrl;
+    }
+
+    document.getElementById('crop-cancel').onclick = () => {
+      document.getElementById('crop-overlay').style.display = 'none';
+    };
+    document.getElementById('crop-overlay').onclick = (e) => {
+      if (e.target.id === 'crop-overlay') e.target.style.display = 'none';
+    };
+
+    // Add website field
+    function addWebsiteField() {
+      const container = document.getElementById('website-fields');
+      const btn = container.querySelector('.btn-add-field');
+      btn?.remove();
+      const newRow = document.createElement('div');
+      newRow.className = 'website-row';
+      newRow.style.marginTop = '8px';
+      newRow.innerHTML = '<input type="url" class="form-input" placeholder="www.example.com"><button type="button" class="btn-add-field">+ Add Field</button>';
+      newRow.querySelector('.btn-add-field').addEventListener('click', addWebsiteField);
+      container.appendChild(newRow);
+      setDirty();
+    }
+    document.getElementById('btn-add-website').addEventListener('click', addWebsiteField);
+  </script>
+</body>
+</html>

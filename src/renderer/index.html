@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>IBMS - Inventory & Billing Management System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Auth View (Create Account or Login) - SaaS-style split layout -->
+  <div id="auth-view" class="view auth-split-container">
+    <div class="auth-split-left">
+      <div class="auth-brand-content">
+        <div class="auth-brand-logo">
+          <svg viewBox="0 0 32 32" width="48" height="48">
+            <rect x="4" y="18" width="6" height="8" rx="2" fill="white"/>
+            <rect x="13" y="12" width="6" height="14" rx="2" fill="white" opacity="0.9"/>
+            <rect x="22" y="6" width="6" height="20" rx="2" fill="white" opacity="0.8"/>
+          </svg>
+          <span class="auth-brand-name">IBMS</span>
+        </div>
+        <h2 class="auth-brand-title">Inventory & Billing Management System</h2>
+        <p class="auth-brand-tagline">Simple. Secure. GST-ready billing for modern businesses.</p>
+        <div class="auth-brand-illustration" aria-hidden="true">
+          <svg viewBox="0 0 200 120" class="auth-illus-svg">
+            <rect x="20" y="40" width="40" height="60" rx="4" fill="rgba(255,255,255,0.15)"/>
+            <rect x="70" y="25" width="40" height="75" rx="4" fill="rgba(255,255,255,0.25)"/>
+            <rect x="120" y="50" width="40" height="50" rx="4" fill="rgba(255,255,255,0.2)"/>
+            <path d="M30 85 L50 85 M70 70 L90 70 M120 80 L140 80" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="auth-split-right">
+      <div class="auth-form-wrapper">
+        <!-- Create Account Form - Step 1: Account details (shared auth-card) -->
+        <div id="create-account-section" class="auth-section auth-card auth-card-common">
+          <h2 class="auth-card-title">Create Your Account</h2>
+          <p class="auth-card-subtitle">First time? Enter your details to get started.</p>
+          <form id="create-account-form" class="auth-form">
+            <div id="create-account-fields">
+              <div class="auth-input-wrap">
+                <input type="text" id="create-fullname" name="fullName" required autocomplete="name" placeholder=" ">
+                <label for="create-fullname">Full Name</label>
+              </div>
+              <div class="auth-input-wrap">
+                <input type="text" id="create-username" name="username" required autocomplete="username" placeholder=" ">
+                <label for="create-username">Username</label>
+              </div>
+              <div class="auth-input-wrap">
+                <input type="password" id="create-password" name="password" required autocomplete="new-password" minlength="6" placeholder=" ">
+                <label for="create-password">Password (min 6 characters)</label>
+              </div>
+              <div class="auth-input-wrap">
+                <input type="password" id="create-password-confirm" name="passwordConfirm" required autocomplete="new-password" placeholder=" ">
+                <label for="create-password-confirm">Confirm Password</label>
+              </div>
+              <button type="button" class="auth-btn auth-btn-primary" id="btn-company-setup">Company Setup</button>
+            </div>
+            <div id="create-company-fields" class="hidden">
+              <p class="auth-step-label">Step 2: Company details</p>
+              <div class="auth-input-wrap">
+                <input type="text" id="create-company-name" name="companyName" placeholder=" " required>
+                <label for="create-company-name">Company Name</label>
+              </div>
+              <div class="auth-input-wrap">
+                <input type="text" id="create-company-gstin" name="companyGstin" placeholder=" " maxlength="15" style="text-transform: uppercase;" autocomplete="off">
+                <label for="create-company-gstin">GST Number (optional)</label>
+              </div>
+              <div class="auth-input-wrap">
+                <input type="tel" id="create-company-phone" name="companyPhone" placeholder=" ">
+                <label for="create-company-phone">Phone</label>
+              </div>
+              <div class="auth-input-wrap">
+                <input type="email" id="create-company-email" name="companyEmail" placeholder=" ">
+                <label for="create-company-email">Email</label>
+              </div>
+              <div class="auth-form-row">
+                <button type="button" class="auth-btn auth-btn-ghost" id="btn-back-to-account">Back</button>
+                <button type="submit" class="auth-btn auth-btn-primary" id="create-account-btn">Create</button>
+              </div>
+            </div>
+          </form>
+          <p class="auth-switch" id="create-account-switch">
+            <a href="#" id="show-login-link">Already have an account? Login</a>
+          </p>
+        </div>
+
+        <!-- Login Form (shared auth-card) -->
+        <div id="login-section" class="auth-section auth-card auth-card-common hidden">
+          <h2 class="auth-card-title">Welcome back 👋</h2>
+          <p class="auth-card-subtitle">Sign in to continue to IBMS</p>
+          <form id="login-form" class="auth-form">
+            <div class="auth-input-wrap auth-input-icon">
+              <span class="auth-input-icon-svg" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </span>
+              <input type="text" id="login-company-id" name="companyId" required autocomplete="off" placeholder=" " maxlength="80">
+              <label for="login-company-id">Company ID</label>
+            </div>
+            <div class="auth-input-wrap auth-input-icon">
+              <span class="auth-input-icon-svg" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" id="username" name="username" required autocomplete="username" placeholder=" ">
+              <label for="username">Username</label>
+            </div>
+            <div class="auth-input-wrap auth-input-icon">
+              <span class="auth-input-icon-svg" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input type="password" id="password" name="password" required autocomplete="current-password" placeholder=" ">
+              <label for="password">Password</label>
+              <button type="button" class="auth-password-toggle" id="login-password-toggle" aria-label="Show password" tabindex="-1">
+                <svg class="auth-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="auth-eye-closed hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <div class="auth-form-options">
+              <label class="auth-checkbox-wrap">
+                <input type="checkbox" id="remember-me" name="remember">
+                <span class="auth-checkbox-box"></span>
+                <span>Remember me</span>
+              </label>
+              <a href="#" id="show-reset-link" class="auth-forgot-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="auth-btn auth-btn-primary auth-btn-login" id="login-btn">Login</button>
+          </form>
+          <p class="auth-switch auth-switch-secondary">
+            <a href="#" id="show-create-link">Don't have an account? Create one</a>
+          </p>
+          <p class="auth-version">IBMS v1.0 • Secure Login</p>
+        </div>
+
+        <!-- Reset Password Form (shared auth-card) -->
+        <div id="reset-section" class="auth-section auth-card auth-card-common hidden">
+          <h2 class="auth-card-title">Reset Password</h2>
+          <p class="auth-card-subtitle">Enter your username and new password.</p>
+          <form id="reset-form" class="auth-form">
+            <div class="auth-input-wrap">
+              <input type="text" id="reset-username" name="username" required autocomplete="username" placeholder=" ">
+              <label for="reset-username">Username</label>
+            </div>
+            <div class="auth-input-wrap">
+              <input type="password" id="reset-new-password" name="newPassword" required minlength="6" autocomplete="new-password" placeholder=" ">
+              <label for="reset-new-password">New Password (min 6 characters)</label>
+            </div>
+            <div class="auth-input-wrap">
+              <input type="password" id="reset-confirm-password" name="confirmPassword" required minlength="6" autocomplete="new-password" placeholder=" ">
+              <label for="reset-confirm-password">Confirm New Password</label>
+            </div>
+            <button type="submit" class="auth-btn auth-btn-primary">Reset Password</button>
+            <p class="auth-reset-back">
+              <a href="#" id="show-login-from-reset">Back to Login</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App View -->
+  <div id="app-view" class="view hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-logo">
+        <svg class="sidebar-logo-svg" viewBox="0 0 32 32" width="32" height="32">
+          <rect x="4" y="18" width="6" height="8" rx="2" fill="var(--primary)"/>
+          <rect x="13" y="12" width="6" height="14" rx="2" fill="var(--primary)" opacity="0.8"/>
+          <rect x="22" y="6" width="6" height="20" rx="2" fill="var(--primary)" opacity="0.6"/>
+        </svg>
+        <span class="sidebar-logo-text">IBMS</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" data-page="dashboard" class="nav-item active"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="#" data-page="billing" class="nav-item"><span class="nav-icon">🧾</span> Billing</a>
+        <a href="#" data-page="billing-list" class="nav-item"><span class="nav-icon">📋</span> Billing List</a>
+        <a href="#" data-page="quotations" class="nav-item"><span class="nav-icon">📄</span> Quotations</a>
+        <a href="#" data-page="inventory" class="nav-item"><span class="nav-icon">📦</span> Inventory</a>
+        <a href="#" data-page="parties" class="nav-item"><span class="nav-icon">👥</span> Parties</a>
+        <a href="#" data-page="ledger" class="nav-item"><span class="nav-icon">📒</span> Ledger</a>
+        <a href="#" data-page="reports" class="nav-item"><span class="nav-icon">📈</span> Reports</a>
+        <a href="#" data-page="complaints" class="nav-item"><span class="nav-icon">🔧</span> Complaints</a>
+        <a href="#" data-page="profile" class="nav-item staff-only"><span class="nav-icon">👤</span> Profile</a>
+        <a href="#" data-page="company" class="nav-item admin-only"><span class="nav-icon">🏢</span> Company</a>
+        <a href="#" data-page="users" class="nav-item admin-only"><span class="nav-icon">👥</span> Users</a>
+        <a href="#" data-page="backup" class="nav-item"><span class="nav-icon">💾</span> Backup</a>
+      </nav>
+    </aside>
+    <header class="app-header" id="app-header">
+      <div class="header-left">
+        <button type="button" id="menu-toggle" class="header-menu-btn" title="Toggle menu" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="header-brand" id="header-company-name-wrap">
+          <span id="header-company-name" class="header-company-name">Company</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="header-search-wrap">
+          <span class="header-search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="header-search" class="header-search" placeholder="Search invoices, parties, items..." autocomplete="off">
+          <div id="header-search-dropdown" class="header-search-dropdown hidden"></div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" class="header-icon-btn" id="header-notifications" title="Notifications" aria-label="Notifications">🔔</button>
+        <div class="header-avatar-wrap">
+          <button type="button" id="header-avatar" class="header-avatar" title="User menu" aria-label="User menu" aria-expanded="false" aria-haspopup="true">JD</button>
+          <div id="header-avatar-menu" class="header-avatar-menu hidden">
+            <a href="#" class="header-menu-item staff-only" data-page="profile"><span>Profile</span></a>
+            <a href="#" class="header-menu-item admin-only" data-page="users"><span>Users</span></a>
+            <a href="#" class="header-menu-item" data-page="backup"><span>Backup</span></a>
+            <hr class="header-menu-divider">
+            <button type="button" class="header-menu-item header-menu-item-danger" id="header-logout"><span>Logout</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="main-content">
+      <div id="page-content"></div>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-label="Notifications"></div>
+
+  <!-- Backup Update Confirmation Modal (on app close) -->
+  <div id="backup-close-modal" class="modal backup-close-modal hidden">
+    <div class="modal-backdrop backup-close-backdrop"></div>
+    <div class="modal-content backup-close-content">
+      <div class="backup-close-icon">💾</div>
+      <h3 class="backup-close-title">Update Backup</h3>
+      <p class="backup-close-message">Would you like to update the backup before closing? Your data will be saved to the Documents folder.</p>
+      <div class="backup-close-actions">
+        <button type="button" class="backup-close-btn backup-close-update" id="backup-close-update">Update</button>
+        <button type="button" class="backup-close-btn backup-close-skip" id="backup-close-skip">Close without updating</button>
+        <button type="button" class="backup-close-btn backup-close-cancel" id="backup-close-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal (common component) -->
+  <div id="delete-confirm-modal" class="modal delete-confirm-modal hidden">
+    <div class="modal-backdrop delete-confirm-backdrop"></div>
+    <div class="modal-content delete-confirm-content">
+      <div class="delete-confirm-icon">⚠</div>
+      <h3 class="delete-confirm-title" id="delete-confirm-title">Confirm Deletion</h3>
+      <p class="delete-confirm-message" id="delete-confirm-message">Are you sure? This action cannot be undone.</p>
+      <div class="delete-confirm-actions">
+        <button type="button" class="delete-confirm-cancel" id="delete-confirm-cancel">Cancel</button>
+        <button type="button" class="delete-confirm-delete" id="delete-confirm-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/snackbar.js"></script>
+  <script src="js/pages/billing.js"></script>
+  <script src="js/pages/inventory.js"></script>
+  <script src="js/pages/parties.js"></script>
+  <script src="js/pages/ledger.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/pages/company.js"></script>
+  <script src="js/pages/profile.js"></script>
+  <script src="js/pages/users.js"></script>
+  <script src="js/pages/backup.js"></script>
+  <script src="js/pages/complaints.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
